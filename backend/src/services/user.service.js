@@ -1,4 +1,4 @@
-import userModel from "../models/user.model"
+import userModel from "../models/user.model.js"
 
 
 export const createUser = async (firstName, lastName, email, password) => {
@@ -12,5 +12,16 @@ export const createUser = async (firstName, lastName, email, password) => {
             password
         })
 
+    return user;
+}
+
+
+export const getUserById = async (id) => {
+    const user = await userModel.findById(id);
+    return user;
+}
+
+export const getUserByEmail = async (email) => {
+    const user = await userModel.findOne({ email });
     return user;
 }

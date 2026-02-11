@@ -1,6 +1,6 @@
-export const ErrorHandler = (err, req, res, next) => {
-    const statusCode = err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
+const ErrorHandler = (error, req, res, next) => {
+    const statusCode = error.statusCode || 500;
+    const message = error.message || "Internal Server Error";
     res.status(statusCode).json({
         success: false,
         statusCode,
@@ -8,3 +8,5 @@ export const ErrorHandler = (err, req, res, next) => {
         data: null
     });
 }
+
+export default ErrorHandler;
